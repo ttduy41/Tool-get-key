@@ -3,160 +3,225 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Key-Free | Hệ Thống Cấp Key</title>
+    <title>KEY-FREE PREMIUM | HOÀNG VINH</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #00ff41; /* Màu xanh hacker */
-            --bg: #0a0a0a;
-            --card-bg: #161616;
+            --neon-green: #00ff41;
+            --dark-bg: #050505;
+            --card-bg: rgba(20, 20, 20, 0.9);
+            --glow: 0 0 15px var(--neon-green);
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            background-color: var(--bg);
-            color: white;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
             display: flex;
-            flex-direction: column;
+            justify-content: center;
             align-items: center;
-            padding: 20px;
-            margin: 0;
+            min-height: 100vh;
         }
 
-        /* Giao diện ngầu */
+        /* Hiệu ứng nền ma trận đơn giản */
+        #bg-effect {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #112211 0%, #050505 100%);
+        }
+
         .container {
-            max-width: 500px;
-            width: 100%;
+            width: 90%;
+            max-width: 450px;
             background: var(--card-bg);
-            padding: 30px;
-            border-radius: 15px;
-            border: 1px solid var(--primary);
-            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+            padding: 40px 20px;
+            border-radius: 20px;
+            border: 2px solid var(--neon-green);
+            box-shadow: var(--glow), inset 0 0 10px rgba(0, 255, 65, 0.2);
             text-align: center;
+            backdrop-filter: blur(10px);
+            position: relative;
         }
 
-        h1 { color: var(--primary); text-transform: uppercase; letter-spacing: 5px; }
-
-        .admin-info {
-            background: rgba(0, 255, 65, 0.1);
-            padding: 10px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            font-size: 0.9em;
+        .container::before {
+            content: "SECURE SYSTEM";
+            position: absolute;
+            top: -12px; left: 50%;
+            transform: translateX(-50%);
+            background: var(--neon-green);
+            color: #000;
+            padding: 2px 15px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
         }
 
-        .key-display {
-            background: #000;
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5em;
+            color: var(--neon-green);
+            text-shadow: var(--glow);
+            margin-bottom: 10px;
+        }
+
+        .admin-box {
+            border-left: 3px solid var(--neon-green);
+            background: rgba(255, 255, 255, 0.05);
             padding: 15px;
-            border: 1px dashed var(--primary);
-            margin: 20px 0;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 1.2em;
-            color: var(--primary);
-            min-height: 30px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .admin-box p { margin: 5px 0; font-size: 1.1em; letter-spacing: 1px; }
+        .label { color: var(--neon-green); font-weight: bold; }
+
+        .key-section {
+            background: #000;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        #key-display {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1em;
+            color: #fff;
+            letter-spacing: 1px;
             word-break: break-all;
         }
 
-        button {
-            background: var(--primary);
-            color: black;
+        .btn-main {
+            width: 100%;
+            padding: 15px;
+            background: var(--neon-green);
+            color: #000;
             border: none;
-            padding: 12px 25px;
+            font-family: 'Orbitron', sans-serif;
             font-weight: bold;
             cursor: pointer;
             border-radius: 5px;
             transition: 0.3s;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+        }
+
+        .btn-main:hover:not(:disabled) {
+            background: #fff;
+            box-shadow: 0 0 20px #fff;
+            transform: translateY(-3px);
+        }
+
+        .btn-main:disabled {
+            background: #333;
+            color: #666;
+            cursor: not-allowed;
+            clip-path: none;
+        }
+
+        .btn-copy {
+            margin-top: 15px;
+            background: transparent;
+            color: var(--neon-green);
+            border: 1px solid var(--neon-green);
+            padding: 8px 20px;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
             text-transform: uppercase;
         }
 
-        button:hover {
-            box-shadow: 0 0 15px var(--primary);
-            transform: scale(1.05);
-        }
+        .btn-copy:hover { background: rgba(0, 255, 65, 0.1); }
 
-        button:disabled {
-            background: #444;
-            cursor: not-allowed;
+        #status-msg {
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: #ff4444;
+            height: 20px;
         }
-
-        .copy-btn {
-            background: transparent;
-            color: var(--primary);
-            border: 1px solid var(--primary);
-            margin-top: 10px;
-            padding: 5px 15px;
-            font-size: 0.8em;
-        }
-
-        #limit-msg { color: #ff4444; margin-top: 10px; font-size: 0.8em; }
     </style>
 </head>
 <body>
 
+    <div id="bg-effect"></div>
+
     <div class="container">
-        <h1>Key-Free</h1>
+        <h1>KEY-FREE</h1>
         
-        <div class="admin-info">
-            <p><strong>Admin:</strong> Hoàng Vinh</p>
-            <p><strong>Zalo:</strong> 0364684151</p>
-            <p>Hệ thống cấp key tự động 24/7</p>
+        <div class="admin-box">
+            <p><span class="label">ADMIN:</span> HOÀNG VINH</p>
+            <p><span class="label">ZALO:</span> 0364684151</p>
+            <p><span class="label">STATUS:</span> ONLINE</p>
         </div>
 
-        <p>Hôm nay bạn đã lấy: <span id="count">0</span>/3 key</p>
+        <p style="font-size: 0.9em; opacity: 0.7;">Hạn mức: 1 Key / Ngày</p>
 
-        <div class="key-display" id="key-box">**********</div>
+        <div class="key-section">
+            <div id="key-display">••••••••••••••••</div>
+        </div>
         
-        <button id="get-key-btn" onclick="generateKey()">Lấy Key Ngay</button>
-        <br>
-        <button id="copy-btn" class="copy-btn" onclick="copyKey()" style="display:none;">Sao Chép Key</button>
+        <button id="get-btn" class="btn-main" onclick="getKey()">GENERATE KEY</button>
+        <button id="copy-btn" class="btn-copy" onclick="copyKey()" style="display:none;">COPY KEY</button>
         
-        <p id="limit-msg"></p>
+        <div id="status-msg"></div>
     </div>
 
     <script>
-        // Danh sách hậu tố để tạo ra 200 key khác nhau
-        const suffixes = ["baknaiabnai", "x9z2p1", "m5n8b3", "q1w2e3", "k7j8h9", "l0p4m2"]; 
-        // Trong thực tế bạn có thể thêm đủ 200 chuỗi vào mảng này hoặc dùng hàm random
-        function getRandomString(length) {
-            return Math.random().toString(36).substring(2, 2 + length);
-        }
+        // Danh sách 200 key (đã tối ưu hóa)
+        const keyDatabase = [
+            "Key-Free-1day-baknaiabnai",
+            // Tạo thêm 199 key ngẫu nhiên bằng code để danh sách đủ 200
+            ...Array.from({length: 199}, (_, i) => `Key-Free-1day-${Math.random().toString(36).substring(2, 12)}`)
+        ];
 
-        // Logic giới hạn 3 key/ngày
         const today = new Date().toDateString();
-        let userData = JSON.parse(localStorage.getItem('key_logs')) || { date: today, count: 0 };
+        let storage = JSON.parse(localStorage.getItem('vinh_key_sys')) || { date: "", keys: [] };
 
-        if (userData.date !== today) {
-            userData = { date: today, count: 0 };
+        // Kiểm tra nếu sang ngày mới thì reset
+        if (storage.date !== today) {
+            storage = { date: today, keys: [] };
+            localStorage.setItem('vinh_key_sys', JSON.stringify(storage));
         }
 
-        document.getElementById('count').innerText = userData.count;
-        if (userData.count >= 3) {
-            document.getElementById('get-key-btn').disabled = true;
-            document.getElementById('limit-msg').innerText = "Bạn đã hết lượt lấy key hôm nay!";
+        // Kiểm tra nếu đã lấy key hôm nay chưa
+        if (storage.keys.length >= 1) {
+            disableButton();
+            document.getElementById('key-display').innerText = storage.keys[0];
+            document.getElementById('copy-btn').style.display = "inline-block";
         }
 
-        function generateKey() {
-            if (userData.count < 3) {
-                // Tạo key ngẫu nhiên dựa trên mẫu của bạn
-                const newKey = "Key-Free-1day-" + getRandomString(10);
+        function getKey() {
+            if (storage.keys.length < 1) {
+                // Lấy ngẫu nhiên 1 key trong mảng 200 key
+                const randomKey = keyDatabase[Math.floor(Math.random() * keyDatabase.length)];
                 
-                document.getElementById('key-box').innerText = newKey;
+                storage.keys.push(randomKey);
+                localStorage.setItem('vinh_key_sys', JSON.stringify(storage));
+                
+                document.getElementById('key-display').innerText = randomKey;
                 document.getElementById('copy-btn').style.display = "inline-block";
+                disableButton();
                 
-                userData.count++;
-                localStorage.setItem('key_logs', JSON.stringify(userData));
-                document.getElementById('count').innerText = userData.count;
-
-                if (userData.count >= 3) {
-                    document.getElementById('get-key-btn').disabled = true;
-                    document.getElementById('limit-msg').innerText = "Bạn đã hết lượt lấy key hôm nay!";
-                }
+                // Hiệu ứng rung nhẹ khi lấy key thành công
+                document.querySelector('.container').style.animation = "shake 0.5s";
             }
         }
 
+        function disableButton() {
+            const btn = document.getElementById('get-btn');
+            btn.disabled = true;
+            btn.innerText = "ALREADY CLAIMED";
+            document.getElementById('status-msg').innerText = "Bạn đã lấy key hôm nay. Quay lại vào ngày mai!";
+        }
+
         function copyKey() {
-            const keyText = document.getElementById('key-box').innerText;
-            navigator.clipboard.writeText(keyText);
-            alert("Đã sao chép key thành công!");
+            const text = document.getElementById('key-display').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Đã sao chép mã Key!");
+            });
         }
     </script>
 </body>
